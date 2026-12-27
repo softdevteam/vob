@@ -623,8 +623,8 @@ impl<T: Debug + PrimInt> Vob<T> {
         let mut count = usize::try_from((self.vec[start_off] >> start_bit).count_ones()).unwrap();
 
         // Middle words
-        for word_idx in (start_off + 1)..end_off {
-            count += usize::try_from(self.vec[word_idx].count_ones()).unwrap();
+        for word in &self.vec[start_off + 1..end_off] {
+            count += usize::try_from(word.count_ones()).unwrap();
         }
 
         // Last word: shift out bits after end_bit
@@ -989,6 +989,8 @@ impl<T: Debug + PrimInt> Vob<T> {
 impl<T> Vob<T> {
     /// Get a mutable reference to the underlying data structure
     ///
+    /// # Safety
+    ///
     /// This is marked as unsafe as it allows to invalidate the assumptions made by this module.
     /// It is not in itself unsafe.
     ///
@@ -1035,7 +1037,9 @@ impl<T> Vob<T> {
     /// If you want to shorten your `Vob`, you're probably looking
     /// for `truncate`.
     ///
-    /// See `Vob::get_storage_mut()` for the other requirements.
+    /// # Safety
+    ///
+    /// See `Vob::get_storage_mut()` for requirements.
     ///
     /// # Examples
     /// ```
