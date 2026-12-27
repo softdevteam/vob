@@ -1647,7 +1647,7 @@ impl<T: Debug + PrimInt> std::ops::BitXor<&Vob<T>> for Vob<T> {
 #[cfg(test)]
 mod tests {
     use super::{block_offset, blocks_required, Vob};
-    use rand::{self, Rng};
+    use rand::{self, RngExt};
     use std::{
         collections::hash_map::DefaultHasher,
         hash::{Hash, Hasher},

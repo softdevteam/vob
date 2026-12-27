@@ -16,8 +16,8 @@ wincode = { version = "0.5.5", features=["derive"], optional=true }
 
 [dev-dependencies]
 criterion = "0.8"
-rand = "0.9"
-rand_pcg = "0.9"
+rand = "0.10"
+rand_pcg = "0.10"
 
 [[bench]]
 name = "vob"
